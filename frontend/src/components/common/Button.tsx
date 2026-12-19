@@ -1,20 +1,16 @@
 import type { ComponentProps } from 'react';
-
-type ButtonVariant = 'primary' | 'secondary' | 'link';
+import { getButtonClasses, type ButtonVariant } from '@/components/common/button.styles';
+import { Spinner } from '@/components/common/Spinner';
 
 interface ButtonProps extends ComponentProps<'button'> {
   isLoading?: boolean;
+  loadingText?: string;
   variant?: ButtonVariant;
 }
 
-const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: 'w-full bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700',
-  secondary: 'border border-slate-300 bg-white px-4 py-2 text-slate-700 hover:bg-slate-100',
-  link: 'text-indigo-600 hover:underline',
-};
-
 export const Button = ({
   isLoading = false,
+  loadingText = 'Saving…',
   variant = 'primary',
   disabled,
   children,
@@ -25,9 +21,17 @@ export const Button = ({
   <button
     type={type}
     disabled={disabled || isLoading}
-    className={`rounded-md text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-60 ${VARIANT_CLASSES[variant]} ${className}`}
+    aria-busy={isLoading}
+    className={getButtonClasses(variant, className)}
     {...props}
   >
-    {isLoading ? 'Please wait...' : children}
+    {isLoading ? (
+      <>
+        <Spinner />
+        {loadingText}
+      </>
+    ) : (
+      children
+    )}
   </button>
 );

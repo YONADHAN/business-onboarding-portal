@@ -40,9 +40,11 @@ let CreateBusinessApplicationUseCase = class CreateBusinessApplicationUseCase {
             ...fields,
             document,
             status: ApplicationStatus.DRAFT,
-            rejectionReason: null,
-            reviewedBy: null,
-            reviewedAt: null,
+            decision: null,
+            decisionNote: null,
+            decidedBy: null,
+            decidedByName: null,
+            decidedAt: null,
             submittedAt: null,
         });
         return mapBusinessApplicationResponse(application);

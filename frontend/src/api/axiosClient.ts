@@ -3,6 +3,7 @@ import { AUTH_ENDPOINTS, ENDPOINTS } from '@/api/endpoints';
 import { store } from '@/store/store';
 import { clearUser } from '@/store/slices/auth_slice';
 import type { ApiError } from '@/types/api';
+import { toAppError } from '@/utils/error.utils';
 
 interface RetriableRequestConfig extends InternalAxiosRequestConfig {
   _retry?: boolean;
@@ -37,14 +38,6 @@ const refreshSession = (): Promise<void> => {
 const isAuthEndpoint = (url?: string): boolean =>
   AUTH_ENDPOINTS.some((endpoint) => url?.endsWith(endpoint));
 
-const normaliseError = (error: AxiosError<ApiError>): AxiosError<ApiError> => {
-  const message = error.response?.data?.message;
-  if (message) {
-    error.message = message;
-  }
-  return error;
-};
-
 axiosClient.interceptors.response.use(
   (response) => response,
   async (error: AxiosError<ApiError>) => {
@@ -58,7 +51,7 @@ axiosClient.interceptors.response.use(
       originalRequest._retry ||
       isAuthEndpoint(originalRequest.url)
     ) {
-      return Promise.reject(normaliseError(error));
+      return Promise.reject(toAppError(error));
     }
 
     originalRequest._retry = true;
@@ -68,7 +61,7 @@ axiosClient.interceptors.response.use(
       return axiosClient(originalRequest);
     } catch {
       store.dispatch(clearUser());
-      return Promise.reject(normaliseError(error));
+      return Promise.reject(toAppError(error));
     }
   },
 );

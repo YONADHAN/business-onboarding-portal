@@ -1,93 +1,157 @@
+import { Badge } from '@/components/common/Badge';
+import { Alert } from '@/components/common/Alert';
 import { RecommendationBadge } from '@/components/reviewer/RecommendationBadge';
 import { RiskBadge } from '@/components/reviewer/RiskBadge';
 import type { AiReview, FieldCheckResult } from '@/contracts/reviewer/reviewer.response';
-import { formatConfidence, formatDateTime, humanize } from '@/utils/reviewer.utils';
+import {
+  FIELD_CHECK_LABELS,
+  getFieldLabel,
+  SEVERITY_LABELS,
+  SEVERITY_ORDER,
+  STEP_STATUS_LABELS,
+  toSentenceCase,
+} from '@/utils/label.utils';
+import { formatConfidence, formatDateTime } from '@/utils/reviewer.utils';
 
-const FIELD_RESULT_STYLES: Record<FieldCheckResult, string> = {
-  MATCH: 'text-green-700',
-  MISMATCH: 'text-red-700',
-  NOT_FOUND: 'text-amber-700',
+const FIELD_RESULT_CLASSES: Record<FieldCheckResult, string> = {
+  MATCH: 'text-success',
+  MISMATCH: 'text-danger',
+  NOT_FOUND: 'text-warning',
 };
 
-const ISSUE_STYLES: Record<AiReview['issues'][number]['severity'], string> = {
-  LOW: 'border-slate-200 bg-slate-50',
-  MEDIUM: 'border-amber-200 bg-amber-50',
-  HIGH: 'border-red-200 bg-red-50',
+const SEVERITY_TEXT_CLASSES: Record<AiReview['issues'][number]['severity'], string> = {
+  HIGH: 'text-danger',
+  MEDIUM: 'text-warning',
+  LOW: 'text-ink-secondary',
 };
 
 interface AiReviewPanelProps {
   review: AiReview;
 }
 
-export const AiReviewPanel = ({ review }: AiReviewPanelProps) => (
-  <div className="flex flex-col gap-6">
-    <div className="flex flex-wrap items-center gap-3">
-      <RecommendationBadge recommendation={review.recommendation} />
-      <RiskBadge riskLevel={review.riskLevel} />
-      <span className="text-xs text-slate-500">
-        Confidence {formatConfidence(review.confidence)} · {review.provider} · {review.model} ·{' '}
-        {formatDateTime(review.reviewedAt)}
-      </span>
-    </div>
+const SubHeading = ({ children }: { children: string }) => (
+  <h3 className="mb-2 text-sm text-navy-900">{children}</h3>
+);
 
-    <p className="text-sm text-slate-700">{review.summary}</p>
+export const AiReviewPanel = ({ review }: AiReviewPanelProps) => {
+  const isMock = review.provider === 'MOCK';
+  const issueGroups = SEVERITY_ORDER.map((severity) => ({
+    severity,
+    issues: review.issues.filter((issue) => issue.severity === severity),
+  })).filter((group) => group.issues.length > 0);
 
-    {review.errorReason && (
-      <p className="rounded-md bg-red-50 p-3 text-sm text-red-700">AI review failed: {review.errorReason}</p>
-    )}
+  return (
+    <div className="flex flex-col gap-5">
+      {isMock && (
+        <Alert tone="warning" title="Mock mode">
+          This assessment was produced by the mock provider, not a live AI model.
+        </Alert>
+      )}
 
-    {review.fieldChecks.length > 0 && (
-      <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
-            <tr>
-              <th className="py-2 pr-4">Field</th>
-              <th className="py-2 pr-4">Submitted</th>
-              <th className="py-2 pr-4">In document</th>
-              <th className="py-2 pr-4">Result</th>
-              <th className="py-2">Note</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100">
-            {review.fieldChecks.map((check) => (
-              <tr key={check.field}>
-                <td className="py-2 pr-4 font-medium">{humanize(check.field)}</td>
-                <td className="py-2 pr-4">{check.submittedValue}</td>
-                <td className="py-2 pr-4">{check.documentValue ?? '-'}</td>
-                <td className={`py-2 pr-4 font-medium ${FIELD_RESULT_STYLES[check.result]}`}>{humanize(check.result)}</td>
-                <td className="py-2 text-slate-600">{check.note}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <dl className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2.5 text-sm">
+        <dt className="text-ink-secondary">Recommendation</dt>
+        <dd>
+          <RecommendationBadge recommendation={review.recommendation} />
+        </dd>
+        <dt className="text-ink-secondary">Risk</dt>
+        <dd>
+          <RiskBadge riskLevel={review.riskLevel} />
+        </dd>
+        <dt className="text-ink-secondary">Confidence</dt>
+        <dd className="font-medium text-ink">{formatConfidence(review.confidence)}</dd>
+        <dt className="text-ink-secondary">Reviewed</dt>
+        <dd className="text-ink">{formatDateTime(review.reviewedAt)}</dd>
+        <dt className="text-ink-secondary">Model</dt>
+        <dd className="flex items-center gap-2 break-all text-ink-secondary">
+          {isMock ? <Badge tone="neutral">Mock mode</Badge> : review.model}
+        </dd>
+      </dl>
+
+      <div>
+        <SubHeading>Summary</SubHeading>
+        <p className="text-sm text-ink">{review.summary}</p>
       </div>
-    )}
 
-    <div className="flex flex-col gap-2">
-      <h3 className="text-sm font-semibold">Issues</h3>
-      {review.issues.length === 0 ? (
-        <p className="text-sm text-slate-500">No issues found.</p>
-      ) : (
-        review.issues.map((issue, index) => (
-          <div key={`${issue.code}-${index}`} className={`rounded-md border p-3 text-sm ${ISSUE_STYLES[issue.severity]}`}>
-            <span className="font-medium">
-              {issue.severity} · {issue.code}
-            </span>
-            <p className="text-slate-700">{issue.message}</p>
+      {review.errorReason && (
+        <Alert tone="danger" title="The AI review could not be completed.">
+          {review.errorReason}
+        </Alert>
+      )}
+
+      {review.fieldChecks.length > 0 && (
+        <div>
+          <SubHeading>Field checks</SubHeading>
+          <table className="w-full text-sm">
+            <thead className="border-b border-divider bg-page">
+              <tr>
+                <th scope="col" className="h-9 px-3 text-left text-xs font-medium text-ink-secondary">
+                  Field
+                </th>
+                <th scope="col" className="h-9 px-3 text-right text-xs font-medium text-ink-secondary">
+                  Result
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-divider">
+              {review.fieldChecks.map((check) => (
+                <tr key={check.field} className="align-top">
+                  <td className="px-3 py-2.5">
+                    <p className="font-medium text-ink">{getFieldLabel(check.field)}</p>
+                    <p className="text-xs text-ink-secondary">Submitted: {check.submittedValue}</p>
+                    <p className="text-xs text-ink-secondary">Document: {check.documentValue ?? 'Not found'}</p>
+                    {check.note && <p className="mt-1 text-xs text-ink-muted">{check.note}</p>}
+                  </td>
+                  <td className={`px-3 py-2.5 text-right font-medium whitespace-nowrap ${FIELD_RESULT_CLASSES[check.result]}`}>
+                    {FIELD_CHECK_LABELS[check.result]}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <div>
+        <SubHeading>Issues</SubHeading>
+        {issueGroups.length === 0 ? (
+          <p className="text-sm text-ink-secondary">No issues were found.</p>
+        ) : (
+          <div className="flex flex-col gap-4">
+            {issueGroups.map((group) => (
+              <div key={group.severity}>
+                <p className={`text-xs font-medium ${SEVERITY_TEXT_CLASSES[group.severity]}`}>
+                  {SEVERITY_LABELS[group.severity]} ({group.issues.length})
+                </p>
+                <ul className="mt-1.5 flex flex-col gap-2">
+                  {group.issues.map((issue, index) => (
+                    <li key={`${issue.code}-${index}`} className="border-l-2 border-divider pl-3 text-sm">
+                      <p className="text-ink">{issue.message}</p>
+                      <p className="text-xs text-ink-muted">{toSentenceCase(issue.code)}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-        ))
+        )}
+      </div>
+
+      {review.steps.length > 0 && (
+        <details className="text-sm">
+          <summary className="cursor-pointer text-navy-700 hover:text-navy-900">
+            Processing history ({review.steps.length} steps)
+          </summary>
+          <ol className="mt-2 flex flex-col gap-1.5">
+            {review.steps.map((step, index) => (
+              <li key={`${step.step}-${index}`} className="text-xs text-ink-secondary">
+                <span className="font-medium text-ink">{toSentenceCase(step.step)}</span> ·{' '}
+                {STEP_STATUS_LABELS[step.status]} · {formatDateTime(step.at)}
+                {step.detail && <span className="block text-ink-muted">{step.detail}</span>}
+              </li>
+            ))}
+          </ol>
+        </details>
       )}
     </div>
-
-    <details className="text-sm">
-      <summary className="cursor-pointer text-slate-500">Audit trail ({review.steps.length} steps)</summary>
-      <ul className="mt-2 flex flex-col gap-1">
-        {review.steps.map((step, index) => (
-          <li key={`${step.step}-${index}`} className="text-xs text-slate-600">
-            {formatDateTime(step.at)} · <span className="font-medium">{step.step}</span> · {step.status} · {step.detail}
-          </li>
-        ))}
-      </ul>
-    </details>
-  </div>
-);
+  );
+};

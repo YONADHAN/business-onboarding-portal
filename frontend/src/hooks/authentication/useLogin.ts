@@ -1,10 +1,10 @@
 import { useMutation } from '@tanstack/react-query';
-import { toast } from 'sonner';
 import type { LoginRequest } from '@/contracts/authentication/auth.request';
 import type { LoginResponse } from '@/contracts/authentication/auth.response';
 import { useAppDispatch } from '@/hooks/redux_hooks';
 import { authService } from '@/services/auth.service';
 import { setUser } from '@/store/slices/auth_slice';
+import { notifyError, notifySuccess } from '@/utils/toast.utils';
 
 export const useLogin = () => {
   const dispatch = useAppDispatch();
@@ -13,10 +13,10 @@ export const useLogin = () => {
     mutationFn: (payload) => authService.login(payload),
     onSuccess: (res) => {
       dispatch(setUser(res.data));
-      toast.success(res.message);
+      notifySuccess('Signed in');
     },
     onError: (err) => {
-      toast.error(err.message);
+      notifyError(err);
     },
   });
 };

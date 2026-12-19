@@ -13,6 +13,11 @@ export var ApplicationStatus;
     ApplicationStatus["APPROVED"] = "approved";
     ApplicationStatus["REJECTED"] = "rejected";
 })(ApplicationStatus || (ApplicationStatus = {}));
+export var ApplicationDecision;
+(function (ApplicationDecision) {
+    ApplicationDecision["APPROVED"] = "APPROVED";
+    ApplicationDecision["REJECTED"] = "REJECTED";
+})(ApplicationDecision || (ApplicationDecision = {}));
 export var ApplicationAiReviewStatus;
 (function (ApplicationAiReviewStatus) {
     ApplicationAiReviewStatus["NOT_STARTED"] = "NOT_STARTED";

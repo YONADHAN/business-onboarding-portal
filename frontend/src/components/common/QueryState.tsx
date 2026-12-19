@@ -1,3 +1,7 @@
+import { Alert } from '@/components/common/Alert';
+import { LoadingState } from '@/components/common/LoadingState';
+import { getErrorMessage } from '@/utils/error.utils';
+
 interface QueryStateProps {
   isLoading: boolean;
   error: Error | null;
@@ -5,10 +9,14 @@ interface QueryStateProps {
 
 export const QueryState = ({ isLoading, error }: QueryStateProps) => {
   if (isLoading) {
-    return <p className="text-sm text-slate-500">Loading...</p>;
+    return <LoadingState />;
   }
   if (error) {
-    return <p className="text-sm text-red-600">{error.message}</p>;
+    return (
+      <Alert tone="danger" title="Unable to load this page">
+        {getErrorMessage(error)}
+      </Alert>
+    );
   }
   return null;
 };

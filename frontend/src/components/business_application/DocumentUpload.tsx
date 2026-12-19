@@ -1,7 +1,11 @@
-import type { ChangeEvent } from 'react';
+import { useRef, useState, type ChangeEvent, type DragEvent } from 'react';
+import { DocumentLink } from '@/components/business_application/DocumentLink';
+import { DocumentRow } from '@/components/business_application/DocumentRow';
+import { Button } from '@/components/common/Button';
 import { FormError } from '@/components/common/FormError';
 import type { BusinessApplicationDocument } from '@/contracts/business_application/business_application.response';
 import { DOCUMENT_ACCEPT } from '@/schemas/business_application/business_application.schema';
+import { formatFileSize, getDocumentTypeLabel } from '@/utils/business_application.utils';
 
 interface DocumentUploadProps {
   value: File | null;
@@ -11,59 +15,89 @@ interface DocumentUploadProps {
   onChange: (file: File | null) => void;
 }
 
-export const DocumentUpload = ({ value, currentDocument, error, disabled, onChange }: DocumentUploadProps) => {
+export const DocumentUpload = ({ value, currentDocument, error, disabled = false, onChange }: DocumentUploadProps) => {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [isDragging, setIsDragging] = useState(false);
+
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     onChange(event.target.files?.[0] ?? null);
     event.target.value = '';
   };
 
+  const handleDragOver = (event: DragEvent<HTMLLabelElement>) => {
+    event.preventDefault();
+    if (!disabled) {
+      setIsDragging(true);
+    }
+  };
+
+  const handleDrop = (event: DragEvent<HTMLLabelElement>) => {
+    event.preventDefault();
+    setIsDragging(false);
+    const file = event.dataTransfer.files[0];
+    if (!disabled && file) {
+      onChange(file);
+    }
+  };
+
+  const openFilePicker = () => inputRef.current?.click();
+
+  const dropZoneBorder = error ? 'border-danger' : isDragging ? 'border-navy-700 bg-navy-50' : 'border-border bg-page';
+
   return (
-    <div className="flex flex-col gap-1">
-      <span className="text-sm font-medium text-slate-700">Business document</span>
-      <div
-        className={`flex flex-wrap items-center justify-between gap-3 rounded-md border border-dashed px-3 py-3 ${
-          error ? 'border-red-400' : 'border-slate-300'
-        }`}
-      >
-        <div className="min-w-0 text-sm">
-          {value ? (
-            <span className="block truncate font-medium">{value.name}</span>
-          ) : currentDocument ? (
-            <a
-              href={currentDocument.url}
-              target="_blank"
-              rel="noreferrer"
-              className="text-indigo-600 hover:underline"
-            >
-              View document ({currentDocument.fileName})
-            </a>
-          ) : (
-            <span className="text-slate-500">No file selected</span>
-          )}
-          <span className="block text-xs text-slate-500">PDF, JPG or PNG, up to 5MB</span>
-        </div>
-        <div className="flex items-center gap-3">
-          {value && (
-            <button type="button" className="text-sm text-slate-500 hover:underline" onClick={() => onChange(null)}>
-              Clear
-            </button>
-          )}
-          <label
-            className={`cursor-pointer rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 ${
-              disabled ? 'pointer-events-none opacity-60' : ''
-            }`}
-          >
-            {currentDocument || value ? 'Replace file' : 'Choose file'}
-            <input
-              type="file"
-              accept={DOCUMENT_ACCEPT}
-              className="hidden"
-              disabled={disabled}
-              onChange={handleChange}
-            />
-          </label>
-        </div>
-      </div>
+    <div className="flex flex-col gap-1.5">
+      <input
+        ref={inputRef}
+        id="document"
+        type="file"
+        accept={DOCUMENT_ACCEPT}
+        className="sr-only"
+        disabled={disabled}
+        aria-invalid={Boolean(error)}
+        onChange={handleChange}
+      />
+
+      {value ? (
+        <DocumentRow
+          typeLabel={getDocumentTypeLabel(value.type, value.name)}
+          fileName={value.name}
+          meta={`${formatFileSize(value.size)} · Not saved yet`}
+          actions={
+            <Button variant="ghost" disabled={disabled} onClick={() => onChange(null)}>
+              Remove
+            </Button>
+          }
+        />
+      ) : currentDocument ? (
+        <DocumentRow
+          typeLabel={getDocumentTypeLabel(currentDocument.mimeType, currentDocument.fileName)}
+          fileName={currentDocument.fileName}
+          meta="Uploaded"
+          actions={
+            <>
+              <DocumentLink url={currentDocument.url} fileName={currentDocument.fileName} />
+              <Button variant="ghost" disabled={disabled} onClick={openFilePicker}>
+                Replace
+              </Button>
+            </>
+          }
+        />
+      ) : (
+        <label
+          htmlFor="document"
+          onDragOver={handleDragOver}
+          onDragLeave={() => setIsDragging(false)}
+          onDrop={handleDrop}
+          className={`flex flex-col items-center justify-center gap-1 rounded-card border border-dashed px-6 py-8 text-center transition-colors ${dropZoneBorder} ${
+            disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer hover:border-navy-700'
+          }`}
+        >
+          <span className="text-sm font-medium text-navy-700">Upload registration certificate</span>
+          <span className="text-xs text-ink-secondary">Click to browse or drag and drop the file here</span>
+          <span className="text-xs text-ink-muted">PDF, JPG or PNG · max 5 MB</span>
+        </label>
+      )}
+
       <FormError message={error} />
     </div>
   );

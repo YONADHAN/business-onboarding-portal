@@ -36,6 +36,7 @@ export interface AiReviewResponseDTO extends AiReviewSummaryDTO {
 export interface ReviewerApplicationListItemDTO {
     applicationUUID: string;
     businessName: string;
+    registrationNumber: string;
     ownerName: string;
     contactEmail: string;
     status: ApplicationStatus;
@@ -43,6 +44,8 @@ export interface ReviewerApplicationListItemDTO {
     aiReview: AiReviewSummaryDTO | null;
 }
 export interface ReviewerApplicationDetailDTO extends BusinessApplicationDetailResponseDTO {
+    decidedBy: string | null;
+    decidedByName: string | null;
     aiReview: AiReviewResponseDTO | null;
 }
 //# sourceMappingURL=reviewer_common_dto.d.ts.map

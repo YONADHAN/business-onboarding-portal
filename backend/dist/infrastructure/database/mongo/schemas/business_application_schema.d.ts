@@ -1,5 +1,5 @@
 import { Schema } from 'mongoose';
-import { ApplicationStatus } from '../../../../shared/constants/enum.js';
+import { ApplicationDecision, ApplicationStatus } from '../../../../shared/constants/enum.js';
 import type { IBusinessApplicationModel } from '../models/business_application_model.js';
 import type { BusinessApplicationDocumentMongoBase } from '../types/business_application_mongo_base.js';
 export declare const BusinessApplicationSchema: Schema<IBusinessApplicationModel, import("mongoose").Model<IBusinessApplicationModel, any, any, any, any, any, IBusinessApplicationModel & Required<{
@@ -96,7 +96,7 @@ export declare const BusinessApplicationSchema: Schema<IBusinessApplicationModel
     }, "id"> & import("mongoose").HydratedDocumentOverrides<{
         id: string;
     }>>;
-    rejectionReason?: import("mongoose").SchemaDefinitionProperty<string | null, IBusinessApplicationModel, import("mongoose").Document<unknown, {}, IBusinessApplicationModel, {
+    decision?: import("mongoose").SchemaDefinitionProperty<ApplicationDecision | null, IBusinessApplicationModel, import("mongoose").Document<unknown, {}, IBusinessApplicationModel, {
         id: string;
     }, import("mongoose").DefaultSchemaOptions> & Omit<IBusinessApplicationModel & Required<{
         _id: import("mongoose").Types.ObjectId;
@@ -105,7 +105,7 @@ export declare const BusinessApplicationSchema: Schema<IBusinessApplicationModel
     }, "id"> & import("mongoose").HydratedDocumentOverrides<{
         id: string;
     }>>;
-    reviewedBy?: import("mongoose").SchemaDefinitionProperty<string | null, IBusinessApplicationModel, import("mongoose").Document<unknown, {}, IBusinessApplicationModel, {
+    decisionNote?: import("mongoose").SchemaDefinitionProperty<string | null, IBusinessApplicationModel, import("mongoose").Document<unknown, {}, IBusinessApplicationModel, {
         id: string;
     }, import("mongoose").DefaultSchemaOptions> & Omit<IBusinessApplicationModel & Required<{
         _id: import("mongoose").Types.ObjectId;
@@ -114,7 +114,25 @@ export declare const BusinessApplicationSchema: Schema<IBusinessApplicationModel
     }, "id"> & import("mongoose").HydratedDocumentOverrides<{
         id: string;
     }>>;
-    reviewedAt?: import("mongoose").SchemaDefinitionProperty<Date | null, IBusinessApplicationModel, import("mongoose").Document<unknown, {}, IBusinessApplicationModel, {
+    decidedBy?: import("mongoose").SchemaDefinitionProperty<string | null, IBusinessApplicationModel, import("mongoose").Document<unknown, {}, IBusinessApplicationModel, {
+        id: string;
+    }, import("mongoose").DefaultSchemaOptions> & Omit<IBusinessApplicationModel & Required<{
+        _id: import("mongoose").Types.ObjectId;
+    }> & {
+        __v: number;
+    }, "id"> & import("mongoose").HydratedDocumentOverrides<{
+        id: string;
+    }>>;
+    decidedByName?: import("mongoose").SchemaDefinitionProperty<string | null, IBusinessApplicationModel, import("mongoose").Document<unknown, {}, IBusinessApplicationModel, {
+        id: string;
+    }, import("mongoose").DefaultSchemaOptions> & Omit<IBusinessApplicationModel & Required<{
+        _id: import("mongoose").Types.ObjectId;
+    }> & {
+        __v: number;
+    }, "id"> & import("mongoose").HydratedDocumentOverrides<{
+        id: string;
+    }>>;
+    decidedAt?: import("mongoose").SchemaDefinitionProperty<Date | null, IBusinessApplicationModel, import("mongoose").Document<unknown, {}, IBusinessApplicationModel, {
         id: string;
     }, import("mongoose").DefaultSchemaOptions> & Omit<IBusinessApplicationModel & Required<{
         _id: import("mongoose").Types.ObjectId;

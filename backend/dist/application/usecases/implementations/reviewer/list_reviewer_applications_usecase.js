@@ -19,8 +19,8 @@ let ListReviewerApplicationsUseCase = class ListReviewerApplicationsUseCase {
         this._businessApplicationRepository = _businessApplicationRepository;
         this._aiReviewRepository = _aiReviewRepository;
     }
-    async execute({ page, limit, }) {
-        const { data, total } = await this._businessApplicationRepository.findSubmittedForReviewer(page, limit);
+    async execute({ page, limit, status, }) {
+        const { data, total } = await this._businessApplicationRepository.findSubmittedForReviewer(page, limit, status);
         const reviews = await this._aiReviewRepository.findLatestByApplicationIds(data.map((application) => application.applicationUUID));
         return {
             items: data.map((application) => mapReviewerApplicationListItem(application, reviews.find((review) => review.applicationUUID === application.applicationUUID) ?? null)),

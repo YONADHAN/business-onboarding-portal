@@ -16,7 +16,8 @@ export const ENDPOINTS = {
   REVIEWER: {
     APPLICATIONS: '/reviewer/applications',
     APPLICATION_BY_ID: (id: string) => `/reviewer/applications/${encodeURIComponent(id)}`,
-    RETRY_AI_REVIEW: (id: string) => `/reviewer/applications/${encodeURIComponent(id)}/ai-review/retry`,
+    RETRY_AI_REVIEW: (id: string) => `/reviewer/applications/${encodeURIComponent(id)}/retry-ai`,
+    DECISION: (id: string) => `/reviewer/applications/${encodeURIComponent(id)}/decision`,
   },
 } as const;
 

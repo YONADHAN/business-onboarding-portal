@@ -11,7 +11,7 @@ export declare class BusinessApplicationRepository extends BaseRepository<IBusin
     findLatestByUserUUID(userUUID: string): Promise<IApplicationEntity | null>;
     claimForAiReview(applicationUUID: string, claimableStatuses: ApplicationStatus[], staleClaimBefore: Date): Promise<IApplicationEntity | null>;
     findPendingAiReviews(limit: number, staleClaimBefore: Date): Promise<IApplicationEntity[]>;
-    findSubmittedForReviewer(page: number, limit: number): Promise<{
+    findSubmittedForReviewer(page: number, limit: number, status: ApplicationStatus | null): Promise<{
         data: IApplicationEntity[];
         total: number;
     }>;

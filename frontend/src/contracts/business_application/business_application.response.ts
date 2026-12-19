@@ -12,6 +12,13 @@ export const ApplicationStatus = {
 
 export type ApplicationStatus = (typeof ApplicationStatus)[keyof typeof ApplicationStatus];
 
+export const ApplicationDecision = {
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+} as const;
+
+export type ApplicationDecision = (typeof ApplicationDecision)[keyof typeof ApplicationDecision];
+
 export type ApplicationAiReviewStatus = 'NOT_STARTED' | 'PENDING' | 'IN_PROGRESS' | 'COMPLETED' | 'FAILED';
 
 export interface BusinessApplicationDocument {
@@ -29,7 +36,9 @@ export interface BusinessApplication {
   contactEmail: string;
   document: BusinessApplicationDocument | null;
   status: ApplicationStatus;
-  rejectionReason: string | null;
+  decision: ApplicationDecision | null;
+  decisionNote: string | null;
+  decidedAt: string | null;
   submittedAt: string | null;
   createdAt: string | null;
   updatedAt: string | null;

@@ -13,6 +13,7 @@ import { ReviewBusinessApplicationUseCase } from '../../application/usecases/imp
 import { ListReviewerApplicationsUseCase } from '../../application/usecases/implementations/reviewer/list_reviewer_applications_usecase.js';
 import { GetReviewerApplicationDetailUseCase } from '../../application/usecases/implementations/reviewer/get_reviewer_application_detail_usecase.js';
 import { RetryAiReviewUseCase } from '../../application/usecases/implementations/reviewer/retry_ai_review_usecase.js';
+import { DecideApplicationUseCase } from '../../application/usecases/implementations/reviewer/decide_application_usecase.js';
 export class UseCaseRegistry {
     static registerUseCases() {
         container.register('ISendOtpEmailUseCase', {
@@ -56,6 +57,9 @@ export class UseCaseRegistry {
         });
         container.register('IRetryAiReviewUseCase', {
             useClass: RetryAiReviewUseCase,
+        });
+        container.register('IDecideApplicationUseCase', {
+            useClass: DecideApplicationUseCase,
         });
     }
 }

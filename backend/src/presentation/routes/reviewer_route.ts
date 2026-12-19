@@ -27,5 +27,15 @@ export class ReviewerRoute extends BaseRoute {
       '/applications/:id/ai-review/retry',
       asyncHandler(reviewerController.retryAiReview.bind(reviewerController)),
     );
+
+    this.router.post(
+      '/applications/:id/retry-ai',
+      asyncHandler(reviewerController.retryAiReview.bind(reviewerController)),
+    );
+
+    this.router.patch(
+      '/applications/:id/decision',
+      asyncHandler(reviewerController.decideApplication.bind(reviewerController)),
+    );
   }
 }

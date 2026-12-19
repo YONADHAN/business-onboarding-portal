@@ -4,4 +4,5 @@ export interface IReviewerController {
   listApplications(req: Request, res: Response): Promise<void>;
   getApplicationDetail(req: Request, res: Response): Promise<void>;
   retryAiReview(req: Request, res: Response): Promise<void>;
+  decideApplication(req: Request, res: Response): Promise<void>;
 }

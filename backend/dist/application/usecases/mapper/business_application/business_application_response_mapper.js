@@ -14,7 +14,9 @@ export const mapBusinessApplicationResponse = (application) => ({
         }
         : null,
     status: application.status,
-    rejectionReason: application.rejectionReason,
+    decision: application.decision,
+    decisionNote: application.decisionNote,
+    decidedAt: application.decidedAt?.toISOString() ?? null,
     submittedAt: application.submittedAt?.toISOString() ?? null,
     createdAt: application.createdAt?.toISOString() ?? null,
     updatedAt: application.updatedAt?.toISOString() ?? null,

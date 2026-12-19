@@ -1,5 +1,55 @@
 @import "tailwindcss";
 
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #FFFFFF;
+  --color-navy-900: #0B1F3A;
+  --color-navy-800: #12294D;
+  --color-navy-700: #1E3A64;
+  --color-navy-50: #EEF2F8;
+  --color-page: #F5F7FA;
+  --color-surface: #FFFFFF;
+  --color-border: #D9DEE7;
+  --color-divider: #E6E9EF;
+  --color-ink: #1A2433;
+  --color-ink-secondary: #5B6577;
+  --color-ink-muted: #8A93A3;
+  --color-neutral-bg: #EEF0F3;
+  --color-success: #1E7A4C;
+  --color-success-bg: #E8F4EE;
+  --color-warning: #9A6200;
+  --color-warning-bg: #FDF4E3;
+  --color-danger: #B42318;
+  --color-danger-hover: #932017;
+  --color-danger-bg: #FDECEA;
+  --color-danger-muted: #D0675F;
+  --color-info: #1E3A64;
+  --color-info-bg: #EEF2F8;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.25rem;
+
+  --radius-control: 6px;
+  --radius-card: 8px;
+
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+
+html {
+  font-size: 16px;
+}
+
 body {
-  @apply bg-slate-50 text-slate-900 antialiased;
+  @apply bg-page font-sans text-ink antialiased;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  @apply font-semibold text-navy-900;
 }

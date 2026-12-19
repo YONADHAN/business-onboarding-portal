@@ -20,8 +20,9 @@ export class ListReviewerApplicationsUseCase implements IListReviewerApplication
   async execute({
     page,
     limit,
+    status,
   }: ListReviewerApplicationsUseCaseRequestDTO): Promise<ListReviewerApplicationsUseCaseResponseDTO> {
-    const { data, total } = await this._businessApplicationRepository.findSubmittedForReviewer(page, limit);
+    const { data, total } = await this._businessApplicationRepository.findSubmittedForReviewer(page, limit, status);
     const reviews = await this._aiReviewRepository.findLatestByApplicationIds(
       data.map((application) => application.applicationUUID),
     );

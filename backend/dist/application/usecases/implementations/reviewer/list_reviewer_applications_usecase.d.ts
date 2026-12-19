@@ -6,6 +6,6 @@ export declare class ListReviewerApplicationsUseCase implements IListReviewerApp
     private _businessApplicationRepository;
     private _aiReviewRepository;
     constructor(_businessApplicationRepository: IBusinessApplicationRepository, _aiReviewRepository: IAiReviewRepository);
-    execute({ page, limit, }: ListReviewerApplicationsUseCaseRequestDTO): Promise<ListReviewerApplicationsUseCaseResponseDTO>;
+    execute({ page, limit, status, }: ListReviewerApplicationsUseCaseRequestDTO): Promise<ListReviewerApplicationsUseCaseResponseDTO>;
 }
 //# sourceMappingURL=list_reviewer_applications_usecase.d.ts.map

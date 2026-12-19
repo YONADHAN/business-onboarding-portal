@@ -11,6 +11,10 @@ export declare enum ApplicationStatus {
     APPROVED = "approved",
     REJECTED = "rejected"
 }
+export declare enum ApplicationDecision {
+    APPROVED = "APPROVED",
+    REJECTED = "REJECTED"
+}
 export declare enum ApplicationAiReviewStatus {
     NOT_STARTED = "NOT_STARTED",
     PENDING = "PENDING",

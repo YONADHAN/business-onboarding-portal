@@ -1,6 +1,6 @@
 import { inject, injectable } from 'tsyringe';
 import { assertApplicationFound } from '../../../../domain/policies/application_access_policy.js';
-import { getStatusesAllowedToMoveTo } from '../../../../domain/policies/application_status_policy.js';
+import { assertTransition } from '../../../../domain/policies/application_status_policy.js';
 import type { IBusinessApplicationRepository } from '../../../../domain/repositories/business_application/business_application_repository.interface.js';
 import type { IAiReviewTrigger } from '../../../../domain/services/ai_review_trigger.interface.js';
 import { ERROR_MESSAGES, HTTP_STATUS_CODE } from '../../../../shared/constants/constants.js';
@@ -22,7 +22,16 @@ export class RetryAiReviewUseCase implements IRetryAiReviewUseCase {
     const application = await this._businessApplicationRepository.findOne({ applicationUUID });
     assertApplicationFound(application);
 
-    if (!getStatusesAllowedToMoveTo(ApplicationStatus.AI_REVIEW_IN_PROGRESS).includes(application.status)) {
+    if (application.status === ApplicationStatus.AI_FAILED) {
+      assertTransition(application.status, ApplicationStatus.SUBMITTED);
+      const resubmitted = await this._businessApplicationRepository.update(
+        { applicationUUID, status: ApplicationStatus.AI_FAILED },
+        { status: ApplicationStatus.SUBMITTED },
+      );
+      if (!resubmitted) {
+        throw new CustomError(ERROR_MESSAGES.DECISION_CONFLICT, HTTP_STATUS_CODE.CONFLICT);
+      }
+    } else if (application.status !== ApplicationStatus.SUBMITTED) {
       throw new CustomError(ERROR_MESSAGES.AI_REVIEW_RETRY_NOT_ALLOWED, HTTP_STATUS_CODE.CONFLICT);
     }
 

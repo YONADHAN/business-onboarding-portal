@@ -38,9 +38,11 @@ export class BusinessApplicationRepository
           }
         : null,
       status: model.status,
-      rejectionReason: model.rejectionReason,
-      reviewedBy: model.reviewedBy,
-      reviewedAt: model.reviewedAt,
+      decision: model.decision,
+      decisionNote: model.decisionNote,
+      decidedBy: model.decidedBy,
+      decidedByName: model.decidedByName,
+      decidedAt: model.decidedAt,
       submittedAt: model.submittedAt,
       createdAt: model.createdAt,
       updatedAt: model.updatedAt,
@@ -60,9 +62,11 @@ export class BusinessApplicationRepository
       ...(entity.contactEmail !== undefined && { contactEmail: entity.contactEmail }),
       ...(entity.document !== undefined && { document: entity.document }),
       ...(entity.status !== undefined && { status: entity.status }),
-      ...(entity.rejectionReason !== undefined && { rejectionReason: entity.rejectionReason }),
-      ...(entity.reviewedBy !== undefined && { reviewedBy: entity.reviewedBy }),
-      ...(entity.reviewedAt !== undefined && { reviewedAt: entity.reviewedAt }),
+      ...(entity.decision !== undefined && { decision: entity.decision }),
+      ...(entity.decisionNote !== undefined && { decisionNote: entity.decisionNote }),
+      ...(entity.decidedBy !== undefined && { decidedBy: entity.decidedBy }),
+      ...(entity.decidedByName !== undefined && { decidedByName: entity.decidedByName }),
+      ...(entity.decidedAt !== undefined && { decidedAt: entity.decidedAt }),
       ...(entity.submittedAt !== undefined && { submittedAt: entity.submittedAt }),
     };
   }
@@ -110,12 +114,13 @@ export class BusinessApplicationRepository
   async findSubmittedForReviewer(
     page: number,
     limit: number,
+    status: ApplicationStatus | null,
   ): Promise<{ data: IApplicationEntity[]; total: number }> {
-    const filter = { status: { $ne: ApplicationStatus.DRAFT } };
+    const filter = status ? { status } : { status: { $ne: ApplicationStatus.DRAFT } };
     const [results, total] = await Promise.all([
       this.model
         .find(filter)
-        .sort({ submittedAt: -1 })
+        .sort({ submittedAt: -1, createdAt: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
         .exec(),

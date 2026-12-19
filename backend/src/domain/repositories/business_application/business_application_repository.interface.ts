@@ -14,5 +14,9 @@ export interface IBusinessApplicationRepository extends IBaseRepository<
     staleClaimBefore: Date,
   ): Promise<IApplicationEntity | null>;
   findPendingAiReviews(limit: number, staleClaimBefore: Date): Promise<IApplicationEntity[]>;
-  findSubmittedForReviewer(page: number, limit: number): Promise<{ data: IApplicationEntity[]; total: number }>;
+  findSubmittedForReviewer(
+    page: number,
+    limit: number,
+    status: ApplicationStatus | null,
+  ): Promise<{ data: IApplicationEntity[]; total: number }>;
 }

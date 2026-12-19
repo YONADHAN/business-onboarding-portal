@@ -1,1 +1,1 @@
-{"version":3,"file":"reviewer_route.d.ts","sources":["../../../src/presentation/routes/reviewer_route.ts"],"names":[],"mappings":"AAIA,OAAO,EAAE,SAAS,EAAE,MAAM,iBAAiB,CAAC;AAE5C,qBAAa,aAAc,SAAQ,SAAS;IAC1C,cAGC;IAED,SAAS,CAAC,UAAU,IAAI,IAAI,CAiB3B;CACF"}
+{"version":3,"file":"reviewer_route.d.ts","sources":["../../../src/presentation/routes/reviewer_route.ts"],"names":[],"mappings":"AAIA,OAAO,EAAE,SAAS,EAAE,MAAM,iBAAiB,CAAC;AAE5C,qBAAa,aAAc,SAAQ,SAAS;IAC1C,cAGC;IAED,SAAS,CAAC,UAAU,IAAI,IAAI,CA2B3B;CACF"}

@@ -13,6 +13,11 @@ export enum ApplicationStatus {
   REJECTED = 'rejected',
 }
 
+export enum ApplicationDecision {
+  APPROVED = 'APPROVED',
+  REJECTED = 'REJECTED',
+}
+
 export enum ApplicationAiReviewStatus {
   NOT_STARTED = 'NOT_STARTED',
   PENDING = 'PENDING',

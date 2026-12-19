@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { toast } from 'sonner';
 import type { LogoutResponse } from '@/contracts/authentication/auth.response';
 import { useAppDispatch } from '@/hooks/redux_hooks';
 import { authService } from '@/services/auth.service';
 import { clearUser } from '@/store/slices/auth_slice';
+import { notifyError, notifySuccess } from '@/utils/toast.utils';
 
 export const useLogout = () => {
   const dispatch = useAppDispatch();
@@ -11,11 +11,11 @@ export const useLogout = () => {
 
   return useMutation<LogoutResponse, Error, void>({
     mutationFn: () => authService.logout(),
-    onSuccess: (res) => {
-      toast.success(res.message);
+    onSuccess: () => {
+      notifySuccess('Signed out');
     },
     onError: (err) => {
-      toast.error(err.message);
+      notifyError(err);
     },
     onSettled: () => {
       dispatch(clearUser());

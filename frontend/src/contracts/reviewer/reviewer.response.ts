@@ -54,6 +54,7 @@ export interface AiReview extends AiReviewSummary {
 export interface ReviewerApplicationListItem {
   applicationUUID: string;
   businessName: string;
+  registrationNumber: string;
   ownerName: string;
   contactEmail: string;
   status: ApplicationStatus;
@@ -69,9 +70,12 @@ export interface ReviewerApplicationsPage {
 }
 
 export interface ReviewerApplicationDetail extends BusinessApplication {
+  decidedBy: string | null;
+  decidedByName: string | null;
   aiReview: AiReview | null;
 }
 
 export type ReviewerApplicationsResponse = ApiResponse<ReviewerApplicationsPage>;
 export type ReviewerApplicationDetailResponse = ApiResponse<ReviewerApplicationDetail>;
 export type RetryAiReviewResponse = ApiMessageResponse;
+export type DecideApplicationResponse = ApiResponse<ReviewerApplicationDetail>;

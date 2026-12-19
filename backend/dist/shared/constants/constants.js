@@ -76,6 +76,8 @@ export const SUCCESS_MESSAGES = {
     APPLICATION_FETCHED: 'Application fetched successfully',
     REVIEWER_APPLICATIONS_FETCHED: 'Applications fetched successfully',
     AI_REVIEW_RETRY_STARTED: 'AI review restarted',
+    APPLICATION_APPROVED: 'Application approved',
+    APPLICATION_REJECTED: 'Application rejected',
 };
 export const ERROR_MESSAGES = {
     INVALID_OTP: 'Invalid OTP',
@@ -110,6 +112,10 @@ export const ERROR_MESSAGES = {
     INVALID_STATUS_TRANSITION: 'Invalid application status change',
     INVALID_DOCUMENT_TYPE: 'Only PDF, JPG or PNG files are allowed',
     DOCUMENT_TOO_LARGE: 'Document must be 5MB or smaller',
+    DECISION_NOT_ALLOWED: 'Application must be AI reviewed before a decision',
+    DECISION_ALREADY_FINAL: 'Application already has a final decision and cannot be changed',
+    DECISION_NOTE_REQUIRED: 'A note of at least 5 characters is required to reject an application',
+    DECISION_CONFLICT: 'Application was changed by someone else. Reload and try again',
     AI_REVIEW_RETRY_NOT_ALLOWED: 'AI review can only be retried for submitted or AI failed applications',
 };
 export const CounterRepositoryKey = {

@@ -1,4 +1,4 @@
-import type { ApplicationAiReviewStatus, ApplicationStatus } from '../../../shared/constants/enum.js';
+import type { ApplicationAiReviewStatus, ApplicationDecision, ApplicationStatus } from '../../../shared/constants/enum.js';
 
 export interface BusinessApplicationFieldsDTO {
   businessName: string;
@@ -33,7 +33,9 @@ export interface BusinessApplicationResponseDTO {
   contactEmail: string;
   document: BusinessApplicationDocumentResponseDTO | null;
   status: ApplicationStatus;
-  rejectionReason: string | null;
+  decision: ApplicationDecision | null;
+  decisionNote: string | null;
+  decidedAt: string | null;
   submittedAt: string | null;
   createdAt: string | null;
   updatedAt: string | null;

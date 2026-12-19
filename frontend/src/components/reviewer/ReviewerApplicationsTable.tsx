@@ -1,61 +1,76 @@
 import { Link } from 'react-router-dom';
 import { StatusBadge } from '@/components/business_application/StatusBadge';
-import { RecommendationBadge } from '@/components/reviewer/RecommendationBadge';
 import { RiskBadge } from '@/components/reviewer/RiskBadge';
 import type { ReviewerApplicationListItem } from '@/contracts/reviewer/reviewer.response';
 import { buildReviewerApplicationPath } from '@/routes/paths';
-import { formatDateTime } from '@/utils/reviewer.utils';
+import { formatDate } from '@/utils/business_application.utils';
 
 interface ReviewerApplicationsTableProps {
   items: ReviewerApplicationListItem[];
 }
 
+const HEADER_CELL = 'h-10 px-4 text-left text-xs font-medium text-ink-secondary first:pl-6 last:pr-6';
+const BODY_CELL = 'h-12 px-4 first:pl-6 last:pr-6';
+
 export const ReviewerApplicationsTable = ({ items }: ReviewerApplicationsTableProps) => {
   if (items.length === 0) {
-    return <p className="text-sm text-slate-500">No submitted applications yet.</p>;
+    return <p className="px-6 py-10 text-center text-sm text-ink-secondary">No applications match this filter.</p>;
   }
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-left text-sm">
-        <thead className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
+      <table className="w-full text-sm">
+        <thead className="border-b border-divider bg-page">
           <tr>
-            <th className="py-2 pr-4">Business</th>
-            <th className="py-2 pr-4">Submitted</th>
-            <th className="py-2 pr-4">Status</th>
-            <th className="py-2 pr-4">AI result</th>
-            <th className="py-2" />
+            <th scope="col" className={HEADER_CELL}>
+              Application no.
+            </th>
+            <th scope="col" className={HEADER_CELL}>
+              Business
+            </th>
+            <th scope="col" className={HEADER_CELL}>
+              Registration no.
+            </th>
+            <th scope="col" className={HEADER_CELL}>
+              Submitted
+            </th>
+            <th scope="col" className={HEADER_CELL}>
+              AI risk
+            </th>
+            <th scope="col" className={HEADER_CELL}>
+              Status
+            </th>
+            <th scope="col" className={`${HEADER_CELL} text-right`}>
+              <span className="sr-only">Actions</span>
+            </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100">
+        <tbody className="divide-y divide-divider">
           {items.map((item) => (
-            <tr key={item.applicationUUID}>
-              <td className="py-3 pr-4">
-                <p className="font-medium">{item.businessName}</p>
-                <p className="text-xs text-slate-500">
-                  {item.applicationUUID} · {item.ownerName}
-                </p>
+            <tr key={item.applicationUUID} className="transition-colors hover:bg-navy-50">
+              <td className={`${BODY_CELL} whitespace-nowrap text-ink-secondary`}>{item.applicationUUID}</td>
+              <td className={BODY_CELL}>
+                <p className="font-medium text-ink">{item.businessName}</p>
+                <p className="text-xs text-ink-secondary">{item.ownerName}</p>
               </td>
-              <td className="py-3 pr-4 text-slate-600">{formatDateTime(item.submittedAt)}</td>
-              <td className="py-3 pr-4">
-                <StatusBadge status={item.status} />
-              </td>
-              <td className="py-3 pr-4">
+              <td className={`${BODY_CELL} whitespace-nowrap text-ink-secondary`}>{item.registrationNumber}</td>
+              <td className={`${BODY_CELL} whitespace-nowrap text-ink-secondary`}>{formatDate(item.submittedAt)}</td>
+              <td className={BODY_CELL}>
                 {item.aiReview ? (
-                  <div className="flex flex-wrap gap-2">
-                    <RecommendationBadge recommendation={item.aiReview.recommendation} />
-                    <RiskBadge riskLevel={item.aiReview.riskLevel} />
-                  </div>
+                  <RiskBadge riskLevel={item.aiReview.riskLevel} />
                 ) : (
-                  <span className="text-xs text-slate-500">Pending</span>
+                  <span className="text-ink-muted">Pending</span>
                 )}
               </td>
-              <td className="py-3 text-right">
+              <td className={BODY_CELL}>
+                <StatusBadge status={item.status} />
+              </td>
+              <td className={`${BODY_CELL} text-right`}>
                 <Link
                   to={buildReviewerApplicationPath(item.applicationUUID)}
-                  className="text-sm font-medium text-indigo-600 hover:underline"
+                  className="font-medium text-navy-700 hover:text-navy-900 hover:underline"
                 >
-                  View
+                  Review
                 </Link>
               </td>
             </tr>

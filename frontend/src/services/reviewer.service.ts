@@ -1,8 +1,12 @@
 import type { AxiosInstance } from 'axios';
 import { axiosClient } from '@/api/axiosClient';
 import { ENDPOINTS } from '@/api/endpoints';
-import type { ListReviewerApplicationsRequest } from '@/contracts/reviewer/reviewer.request';
 import type {
+  DecideApplicationRequest,
+  ListReviewerApplicationsRequest,
+} from '@/contracts/reviewer/reviewer.request';
+import type {
+  DecideApplicationResponse,
   RetryAiReviewResponse,
   ReviewerApplicationDetailResponse,
   ReviewerApplicationsResponse,
@@ -12,6 +16,7 @@ export interface IReviewerService {
   listApplications(params: ListReviewerApplicationsRequest): Promise<ReviewerApplicationsResponse>;
   getApplication(id: string): Promise<ReviewerApplicationDetailResponse>;
   retryAiReview(id: string): Promise<RetryAiReviewResponse>;
+  decide(id: string, payload: DecideApplicationRequest): Promise<DecideApplicationResponse>;
 }
 
 class ReviewerService implements IReviewerService {
@@ -33,6 +38,11 @@ class ReviewerService implements IReviewerService {
 
   async retryAiReview(id: string): Promise<RetryAiReviewResponse> {
     const response = await this.http.post<RetryAiReviewResponse>(ENDPOINTS.REVIEWER.RETRY_AI_REVIEW(id));
+    return response.data;
+  }
+
+  async decide(id: string, payload: DecideApplicationRequest): Promise<DecideApplicationResponse> {
+    const response = await this.http.patch<DecideApplicationResponse>(ENDPOINTS.REVIEWER.DECISION(id), payload);
     return response.data;
   }
 }

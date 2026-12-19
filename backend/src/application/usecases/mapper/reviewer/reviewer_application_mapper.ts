@@ -35,6 +35,7 @@ export const mapReviewerApplicationListItem = (
 ): ReviewerApplicationListItemDTO => ({
   applicationUUID: application.applicationUUID,
   businessName: application.businessName,
+  registrationNumber: application.registrationNumber,
   ownerName: application.ownerName,
   contactEmail: application.contactEmail,
   status: application.status,
@@ -47,5 +48,7 @@ export const mapReviewerApplicationDetail = (
   review: IAiReviewEntity | null,
 ): ReviewerApplicationDetailDTO => ({
   ...mapBusinessApplicationDetailResponse(application),
+  decidedBy: application.decidedBy,
+  decidedByName: application.decidedByName,
   aiReview: review ? mapAiReviewResponse(review) : null,
 });

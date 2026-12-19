@@ -1,16 +1,16 @@
 import { useMutation } from '@tanstack/react-query';
-import { toast } from 'sonner';
 import type { SendOtpRequest } from '@/contracts/authentication/auth.request';
 import type { SendOtpResponse } from '@/contracts/authentication/auth.response';
 import { authService } from '@/services/auth.service';
+import { notifyError, notifySuccess } from '@/utils/toast.utils';
 
 export const useSendOtp = () =>
   useMutation<SendOtpResponse, Error, SendOtpRequest>({
     mutationFn: (payload) => authService.sendOtp(payload),
-    onSuccess: (res) => {
-      toast.success(res.message);
+    onSuccess: () => {
+      notifySuccess('Verification code sent');
     },
     onError: (err) => {
-      toast.error(err.message);
+      notifyError(err);
     },
   });

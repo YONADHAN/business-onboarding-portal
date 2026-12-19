@@ -21,6 +21,7 @@ export const mapAiReviewResponse = (review) => ({
 export const mapReviewerApplicationListItem = (application, review) => ({
     applicationUUID: application.applicationUUID,
     businessName: application.businessName,
+    registrationNumber: application.registrationNumber,
     ownerName: application.ownerName,
     contactEmail: application.contactEmail,
     status: application.status,
@@ -29,6 +30,8 @@ export const mapReviewerApplicationListItem = (application, review) => ({
 });
 export const mapReviewerApplicationDetail = (application, review) => ({
     ...mapBusinessApplicationDetailResponse(application),
+    decidedBy: application.decidedBy,
+    decidedByName: application.decidedByName,
     aiReview: review ? mapAiReviewResponse(review) : null,
 });
 //# sourceMappingURL=reviewer_application_mapper.js.map

@@ -12,16 +12,21 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 };
 import { inject, injectable } from 'tsyringe';
 import { HTTP_STATUS_CODE, SUCCESS_MESSAGES } from '../../shared/constants/constants.js';
+import { ApplicationDecision } from '../../shared/constants/enum.js';
+import { getAuthenticatedUser } from '../../shared/utils/request_user.js';
+import { decideApplicationValidationSchema } from '../validation/reviewer/decide_application_validation_schema.js';
 import { applicationIdParamValidationSchema } from '../validation/business_application/application_id_param_validation_schema.js';
 import { listReviewerApplicationsQueryValidationSchema } from '../validation/reviewer/list_reviewer_applications_query_validation_schema.js';
 let ReviewerController = class ReviewerController {
     _listReviewerApplicationsUseCase;
     _getReviewerApplicationDetailUseCase;
     _retryAiReviewUseCase;
-    constructor(_listReviewerApplicationsUseCase, _getReviewerApplicationDetailUseCase, _retryAiReviewUseCase) {
+    _decideApplicationUseCase;
+    constructor(_listReviewerApplicationsUseCase, _getReviewerApplicationDetailUseCase, _retryAiReviewUseCase, _decideApplicationUseCase) {
         this._listReviewerApplicationsUseCase = _listReviewerApplicationsUseCase;
         this._getReviewerApplicationDetailUseCase = _getReviewerApplicationDetailUseCase;
         this._retryAiReviewUseCase = _retryAiReviewUseCase;
+        this._decideApplicationUseCase = _decideApplicationUseCase;
     }
     async listApplications(req, res) {
         const query = listReviewerApplicationsQueryValidationSchema.parse(req.query);
@@ -49,13 +54,33 @@ let ReviewerController = class ReviewerController {
             message: SUCCESS_MESSAGES.AI_REVIEW_RETRY_STARTED,
         });
     }
+    async decideApplication(req, res) {
+        const { id } = applicationIdParamValidationSchema.parse(req.params);
+        const { decision, note } = decideApplicationValidationSchema.parse(req.body ?? {});
+        const reviewer = getAuthenticatedUser(req);
+        const application = await this._decideApplicationUseCase.execute({
+            applicationUUID: id,
+            reviewerUUID: reviewer.userUUID,
+            reviewerName: reviewer.name,
+            decision,
+            note,
+        });
+        res.status(HTTP_STATUS_CODE.OK).json({
+            success: true,
+            message: decision === ApplicationDecision.APPROVED
+                ? SUCCESS_MESSAGES.APPLICATION_APPROVED
+                : SUCCESS_MESSAGES.APPLICATION_REJECTED,
+            data: application,
+        });
+    }
 };
 ReviewerController = __decorate([
     injectable(),
     __param(0, inject('IListReviewerApplicationsUseCase')),
     __param(1, inject('IGetReviewerApplicationDetailUseCase')),
     __param(2, inject('IRetryAiReviewUseCase')),
-    __metadata("design:paramtypes", [Object, Object, Object])
+    __param(3, inject('IDecideApplicationUseCase')),
+    __metadata("design:paramtypes", [Object, Object, Object, Object])
 ], ReviewerController);
 export { ReviewerController };
 //# sourceMappingURL=reviewer_controller.js.map

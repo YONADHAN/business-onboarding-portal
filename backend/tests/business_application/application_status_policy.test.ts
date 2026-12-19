@@ -47,4 +47,10 @@ describe('application status policy', () => {
       [ApplicationStatus.SUBMITTED, ApplicationStatus.AI_FAILED].sort(),
     );
   });
+
+  it.each([ApplicationStatus.APPROVED, ApplicationStatus.REJECTED])('treats %s as final', (from) => {
+    Object.values(ApplicationStatus).forEach((to) => {
+      expect(canTransition(from, to)).toBe(false);
+    });
+  });
 });

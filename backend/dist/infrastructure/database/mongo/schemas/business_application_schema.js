@@ -1,5 +1,5 @@
 import { Schema } from 'mongoose';
-import { ApplicationStatus } from '../../../../shared/constants/enum.js';
+import { ApplicationDecision, ApplicationStatus } from '../../../../shared/constants/enum.js';
 const BusinessApplicationDocumentSchema = new Schema({
     url: { type: String, required: true },
     publicId: { type: String, required: true },
@@ -53,15 +53,24 @@ export const BusinessApplicationSchema = new Schema({
         default: ApplicationStatus.DRAFT,
         index: true,
     },
-    rejectionReason: {
+    decision: {
+        type: String,
+        enum: [...Object.values(ApplicationDecision), null],
+        default: null,
+    },
+    decisionNote: {
         type: String,
         default: null,
     },
-    reviewedBy: {
+    decidedBy: {
         type: String,
         default: null,
     },
-    reviewedAt: {
+    decidedByName: {
+        type: String,
+        default: null,
+    },
+    decidedAt: {
         type: Date,
         default: null,
     },

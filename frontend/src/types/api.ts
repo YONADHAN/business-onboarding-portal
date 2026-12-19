@@ -8,6 +8,7 @@ export interface ApiResponse<T> extends ApiMessageResponse {
 }
 
 export interface ApiError {
-  status: 'error';
-  message: string;
+  success: false;
+  message?: string;
+  errors?: Record<string, string>;
 }

@@ -1,7 +1,9 @@
+import type { ApplicationStatus } from '../../../shared/constants/enum.js';
 import type { ReviewerApplicationListItemDTO } from './reviewer_common_dto.js';
 export interface ListReviewerApplicationsUseCaseRequestDTO {
     page: number;
     limit: number;
+    status: ApplicationStatus | null;
 }
 export interface ListReviewerApplicationsUseCaseResponseDTO {
     items: ReviewerApplicationListItemDTO[];

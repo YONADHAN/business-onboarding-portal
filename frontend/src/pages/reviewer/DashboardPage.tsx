@@ -1,38 +1,49 @@
 import { useState } from 'react';
-import { Button } from '@/components/common/Button';
-import { PageCard } from '@/components/common/PageCard';
+import { Card } from '@/components/common/Card';
+import { PageHeader } from '@/components/common/PageHeader';
 import { QueryState } from '@/components/common/QueryState';
+import { Pagination } from '@/components/reviewer/Pagination';
 import { ReviewerApplicationsTable } from '@/components/reviewer/ReviewerApplicationsTable';
+import { StatusFilter } from '@/components/reviewer/StatusFilter';
+import type { ApplicationStatus } from '@/contracts/business_application/business_application.response';
 import { useReviewerApplications } from '@/hooks/reviewer/useReviewerApplications';
+import { parseStatusFilter } from '@/utils/reviewer.utils';
 
 const DashboardPage = () => {
   const [page, setPage] = useState(1);
-  const { data, isLoading, error } = useReviewerApplications(page);
-  const totalPages = data ? Math.max(1, Math.ceil(data.total / data.limit)) : 1;
+  const [status, setStatus] = useState<ApplicationStatus | null>(null);
+  const { data, isLoading, error } = useReviewerApplications(page, status);
 
   return (
-    <PageCard title="Reviewer dashboard" subtitle="Submitted applications with the AI agent's recommendation.">
-      {!data ? (
-        <QueryState isLoading={isLoading} error={error} />
-      ) : (
-        <div className="flex flex-col gap-4">
-          <ReviewerApplicationsTable items={data.items} />
-          {totalPages > 1 && (
-            <div className="flex items-center justify-end gap-3 text-sm">
-              <Button variant="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>
-                Previous
-              </Button>
-              <span className="text-slate-600">
-                Page {page} of {totalPages}
-              </span>
-              <Button variant="secondary" disabled={page >= totalPages} onClick={() => setPage(page + 1)}>
-                Next
-              </Button>
-            </div>
-          )}
-        </div>
-      )}
-    </PageCard>
+    <>
+      <PageHeader
+        title="Applications"
+        description="Submitted business applications with their AI assessment."
+        aside={
+          <StatusFilter
+            value={status}
+            onChange={(value) => {
+              setStatus(parseStatusFilter(value));
+              setPage(1);
+            }}
+          />
+        }
+      />
+      <Card bodyClassName="">
+        {!data ? (
+          <div className="p-6">
+            <QueryState isLoading={isLoading} error={error} />
+          </div>
+        ) : (
+          <>
+            <ReviewerApplicationsTable items={data.items} />
+            {data.total > 0 && (
+              <Pagination page={page} limit={data.limit} total={data.total} onPageChange={setPage} />
+            )}
+          </>
+        )}
+      </Card>
+    </>
   );
 };
 

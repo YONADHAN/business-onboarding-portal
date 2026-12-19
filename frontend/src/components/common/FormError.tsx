@@ -1,6 +1,11 @@
 interface FormErrorProps {
+  id?: string;
   message?: string;
 }
 
-export const FormError = ({ message }: FormErrorProps) =>
-  message ? <p className="text-xs text-red-600">{message}</p> : null;
+export const FormError = ({ id, message }: FormErrorProps) =>
+  message ? (
+    <p id={id} role="alert" className="text-xs text-danger">
+      {message}
+    </p>
+  ) : null;

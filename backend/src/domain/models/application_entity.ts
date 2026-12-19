@@ -1,4 +1,4 @@
-import type { ApplicationStatus } from '../../shared/constants/enum.js';
+import type { ApplicationDecision, ApplicationStatus } from '../../shared/constants/enum.js';
 
 export interface IApplicationDocument {
   url: string;
@@ -23,9 +23,11 @@ export interface IApplicationEntity {
 
   status: ApplicationStatus;
 
-  rejectionReason: string | null;
-  reviewedBy: string | null;
-  reviewedAt: Date | null;
+  decision: ApplicationDecision | null;
+  decisionNote: string | null;
+  decidedBy: string | null;
+  decidedByName: string | null;
+  decidedAt: Date | null;
 
   submittedAt: Date | null;
   createdAt?: Date;

@@ -30,6 +30,8 @@ import type { IGetReviewerApplicationDetailUseCase } from '../../application/use
 import { GetReviewerApplicationDetailUseCase } from '../../application/usecases/implementations/reviewer/get_reviewer_application_detail_usecase.js';
 import type { IRetryAiReviewUseCase } from '../../application/usecases/interfaces/reviewer/retry_ai_review_usecase_interface.js';
 import { RetryAiReviewUseCase } from '../../application/usecases/implementations/reviewer/retry_ai_review_usecase.js';
+import type { IDecideApplicationUseCase } from '../../application/usecases/interfaces/reviewer/decide_application_usecase_interface.js';
+import { DecideApplicationUseCase } from '../../application/usecases/implementations/reviewer/decide_application_usecase.js';
 
 export class UseCaseRegistry {
   static registerUseCases(): void {
@@ -88,6 +90,10 @@ export class UseCaseRegistry {
 
     container.register<IRetryAiReviewUseCase>('IRetryAiReviewUseCase', {
       useClass: RetryAiReviewUseCase,
+    });
+
+    container.register<IDecideApplicationUseCase>('IDecideApplicationUseCase', {
+      useClass: DecideApplicationUseCase,
     });
   }
 }
