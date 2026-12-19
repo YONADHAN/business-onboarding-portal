@@ -44,8 +44,14 @@ const errorTransport = new DailyRotateFile({
   level: 'error',
 });
 
+const transports: winston.transport[] = [accessTransport, errorTransport];
+
+if (env.LOG_TO_CONSOLE) {
+  transports.push(new winston.transports.Console());
+}
+
 export const logger = winston.createLogger({
   level: LOG_LEVEL,
   format: winston.format.simple(),
-  transports: [accessTransport, errorTransport],
+  transports,
 });

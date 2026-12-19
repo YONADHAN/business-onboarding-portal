@@ -2,6 +2,8 @@ import type { SignOptions } from 'jsonwebtoken';
 import { AiMode } from '../constants/enum.js';
 declare const env: {
     PORT: number;
+    TRUST_PROXY_HOPS: number;
+    LOG_TO_CONSOLE: boolean;
     ENV: "development" | "production" | "test";
     CORS_FRONTEND_URL_PROD: string;
     CORS_FRONTEND_URL_DEV: string;
@@ -45,6 +47,7 @@ export declare const config: {
     server: {
         port: number;
         env: "development" | "production" | "test";
+        trustProxyHops: number;
     };
     database: {
         mongoUri: string;

@@ -2,6 +2,11 @@ import { z } from 'zod';
 import { AiMode } from '../constants/enum.js';
 const envSchema = z.object({
     PORT: z.coerce.number().default(3000),
+    TRUST_PROXY_HOPS: z.coerce.number().int().min(0).default(0),
+    LOG_TO_CONSOLE: z
+        .enum(['true', 'false'])
+        .default('false')
+        .transform((value) => value === 'true'),
     ENV: z.enum(['development', 'production', 'test']).default('development'),
     CORS_FRONTEND_URL_PROD: z.string().min(1),
     CORS_FRONTEND_URL_DEV: z.string().min(1),
@@ -57,6 +62,7 @@ export const config = {
     server: {
         port: env.PORT,
         env: env.ENV,
+        trustProxyHops: env.TRUST_PROXY_HOPS,
     },
     database: {
         mongoUri: env.MONGO_URI,

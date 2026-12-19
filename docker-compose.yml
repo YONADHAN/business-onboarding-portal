@@ -1,0 +1,14 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    image: business-onboarding-backend:latest
+    env_file:
+      - ./backend/.env
+    environment:
+      ENV: production
+      PORT: 3000
+      LOG_TO_CONSOLE: "true"
+    ports:
+      - "3000:3000"
+    restart: unless-stopped

@@ -33,9 +33,13 @@ const errorTransport = new DailyRotateFile({
     maxFiles: `${ERROR_LOG_RETENTION_DAYS}d`,
     level: 'error',
 });
+const transports = [accessTransport, errorTransport];
+if (env.LOG_TO_CONSOLE) {
+    transports.push(new winston.transports.Console());
+}
 export const logger = winston.createLogger({
     level: LOG_LEVEL,
     format: winston.format.simple(),
-    transports: [accessTransport, errorTransport],
+    transports,
 });
 //# sourceMappingURL=logger.js.map

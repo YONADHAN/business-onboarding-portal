@@ -1,4 +1,5 @@
 import express from 'express';
+import mongoose from 'mongoose';
 import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
@@ -13,7 +14,13 @@ const authRoute = new AuthRoute();
 const businessApplicationRoute = new BusinessApplicationRoute();
 const reviewerRoute = new ReviewerRoute();
 const app = express();
+const MONGO_CONNECTED_STATE = 1;
+app.set('trust proxy', config.server.trustProxyHops);
 app.use(helmet());
+app.get('/health', (_req, res) => {
+    const isDatabaseReady = mongoose.connection.readyState === MONGO_CONNECTED_STATE;
+    res.status(isDatabaseReady ? 200 : 503).json({ success: isDatabaseReady });
+});
 app.use(cors({
     origin: [config.cors.corsFrontendUrlDev, config.cors.corsFrontendUrlProd],
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
