@@ -1,0 +1,1 @@
+{"version":3,"file":"list_reviewer_applications_usecase_interface.d.ts","sources":["../../../../../src/application/usecases/interfaces/reviewer/list_reviewer_applications_usecase_interface.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EACV,yCAAyC,EACzC,0CAA0C,EAC3C,MAAM,kEAAkE,CAAC;AAE1E,MAAM,WAAW,gCAAgC;IAC/C,OAAO,CAAC,IAAI,EAAE,yCAAyC,GAAG,OAAO,CAAC,0CAA0C,CAAC,CAAC;CAC/G"}

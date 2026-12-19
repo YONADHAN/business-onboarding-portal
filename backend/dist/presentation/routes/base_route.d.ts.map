@@ -1,0 +1,1 @@
+{"version":3,"file":"base_route.d.ts","sources":["../../../src/presentation/routes/base_route.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,MAAM,EAAE,MAAM,SAAS,CAAC;AAEjC,8BAAsB,SAAS;IAC7B,SAAS,CAAC,MAAM,EAAE,MAAM,CAAC;IAEzB,cAGC;IAED,SAAS,CAAC,QAAQ,CAAC,UAAU,IAAI,IAAI,CAAC;IAC/B,SAAS,IAAI,MAAM,CAEzB;CACF"}

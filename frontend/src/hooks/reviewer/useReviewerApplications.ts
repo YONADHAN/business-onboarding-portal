@@ -1,0 +1,13 @@
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { REVIEWER_QUERY_KEYS } from '@/hooks/reviewer/reviewer_query_keys';
+import { reviewerService } from '@/services/reviewer.service';
+import { isAiReviewPending, REVIEWER_PAGE_SIZE, REVIEWER_POLL_INTERVAL_MS } from '@/utils/reviewer.utils';
+
+export const useReviewerApplications = (page: number) =>
+  useQuery({
+    queryKey: REVIEWER_QUERY_KEYS.APPLICATIONS(page),
+    queryFn: async () => (await reviewerService.listApplications({ page, limit: REVIEWER_PAGE_SIZE })).data,
+    placeholderData: keepPreviousData,
+    refetchInterval: (query) =>
+      query.state.data?.items.some((item) => isAiReviewPending(item.status)) ? REVIEWER_POLL_INTERVAL_MS : false,
+  });

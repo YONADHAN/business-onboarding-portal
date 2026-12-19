@@ -1,0 +1,1 @@
+{"version":3,"file":"application_access_policy.d.ts","sources":["../../../src/domain/policies/application_access_policy.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,kBAAkB,EAAE,MAAM,iCAAiC,CAAC;AAI1E,wBAAgB,sBAAsB,CACpC,WAAW,EAAE,kBAAkB,GAAG,IAAI,GACrC,OAAO,CAAC,WAAW,IAAI,kBAAkB,CAI3C;AAED,eAAO,MAAM,sBAAsB,gBAAiB,kBAAkB,YAAY,MAAM,KAAG,IAI1F,CAAC"}

@@ -1,0 +1,5 @@
+import type { AiReviewSubmittedFields } from '../../domain/services/ai_review_provider.interface.js';
+export declare const AI_REVIEW_JSON_SHAPE = "{\n  \"recommendation\": \"LIKELY_APPROVE\" | \"NEEDS_ATTENTION\" | \"LIKELY_REJECT\" | \"MANUAL_REVIEW\",\n  \"riskLevel\": \"LOW\" | \"MEDIUM\" | \"HIGH\",\n  \"confidence\": number between 0 and 1,\n  \"summary\": string of at most 300 characters written for a human reviewer,\n  \"documentReadable\": boolean,\n  \"fieldChecks\": [\n    {\n      \"field\": \"businessName\" | \"registrationNumber\" | \"registrationExpiryDate\" | \"ownerName\",\n      \"submittedValue\": string,\n      \"documentValue\": string | null,\n      \"result\": \"MATCH\" | \"MISMATCH\" | \"NOT_FOUND\",\n      \"note\": string\n    }\n  ],\n  \"issues\": [\n    { \"severity\": \"LOW\" | \"MEDIUM\" | \"HIGH\", \"code\": \"UPPER_SNAKE_CASE_CODE\", \"message\": string }\n  ]\n}";
+export declare const buildAiReviewSystemPrompt: (today: string) => string;
+export declare const buildAiReviewUserPrompt: (fields: AiReviewSubmittedFields, documentText: string | null) => string;
+//# sourceMappingURL=ai_review_prompt.d.ts.map

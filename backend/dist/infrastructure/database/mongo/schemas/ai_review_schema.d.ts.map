@@ -1,0 +1,1 @@
+{"version":3,"file":"ai_review_schema.d.ts","sources":["../../../../../src/infrastructure/database/mongo/schemas/ai_review_schema.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,MAAM,EAAE,MAAM,UAAU,CAAC;AAWlC,OAAO,KAAK,EAAE,cAAc,EAAE,MAAM,8BAA8B,CAAC;AAqCnE,eAAO,MAAM,cAAc,EAAE,MAAM,CAAC,cAAc,CAqBjD,CAAC"}

@@ -1,0 +1,1 @@
+{"version":3,"file":"review_business_application_usecase_interface.d.ts","sources":["../../../../../src/application/usecases/interfaces/ai_review/review_business_application_usecase_interface.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,0CAA0C,EAAE,MAAM,oEAAoE,CAAC;AAErI,MAAM,WAAW,iCAAiC;IAChD,OAAO,CAAC,IAAI,EAAE,0CAA0C,GAAG,OAAO,CAAC,IAAI,CAAC,CAAC;CAC1E"}

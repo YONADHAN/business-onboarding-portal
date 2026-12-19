@@ -1,0 +1,1 @@
+{"version":3,"file":"otp_model.d.ts","sources":["../../../../../src/infrastructure/database/mongo/models/otp_model.ts"],"names":[],"mappings":"AAAA,OAAO,QAAQ,EAAE,EAEf,QAAQ,EACR,KAAK,EACN,MAAM,UAAU,CAAC;AAElB,OAAO,KAAK,EACV,YAAY,EACb,MAAM,4BAA4B,CAAC;AAMpC,MAAM,WAAW,SACf,SAAQ,YAAY,EAClB,QAAQ;IAEV,GAAG,EAAE,KAAK,CAAC,QAAQ,CAAC;CACrB;AAED,eAAO,MAAM,QAAQ;;;;;;;;;;EAOlB,CAAC"}
