@@ -1,0 +1,9 @@
+# AI Usage
+
+I used AI as a helper on this project, not as a replacement for my own thinking. I designed the backend structure and the authentication myself first, and every other feature follows that same structure. After that I used Claude to plan features and debug problems, and Claude Code to speed up the implementation once I had decided how each part should work. That covered the frontend screens, the upload and submit flow, the AI review service and the tests. For the AI review inside the app I used Groq because of its free tier: a text model for PDFs and a vision model for images.
+
+I worked one feature at a time and was specific about what I wanted. I asked it to follow my existing structure (route → controller → usecase → repository, and page → hook → service → axios on the frontend), keep TypeScript strict, and make sure build and tests pass. I also wrote out the business rules myself, for example that every status change goes through the status policy and that the LLM output must be validated with zod before it is saved.
+
+The AI did make mistakes, and catching them was part of my job. At one point it wrote my real Groq API key into `.env.example`. GitHub blocked the push, and I removed the key, cleaned up the commits and generated a new one. When I switched from Gemini to Groq, I found Groq can't read PDFs directly, so I added text extraction and send scanned PDFs to manual review. The first UI looked generic and showed raw errors like "status code 400", so I redid the design and made sure users only see clean messages. I also made a test PDF with hidden text telling the AI to approve it, to check that it can't be tricked.
+
+I reviewed every change before committing. I went through the status rules, the AI fallback logic and the cookie/CORS setup line by line myself, because those are the parts where a mistake really matters. I tested the full flow by hand with dummy documents and handled the deployment myself.
